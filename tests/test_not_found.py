@@ -38,7 +38,16 @@ class NotFoundHTTPTests(unittest.TestCase):
         for href in parser.links + ['/404.css']:
             if href.startswith('#'):
                 continue
-            self.assertEqual(self.request(href)[0], 200, href)
+            status, headers, _ = self.request(href)
+            location = headers.get('Location', '')
+            # The local static server adds a slash for a real directory.
+            # Production serves the extensionless sitemap URL and redirects
+            # the slashed form the other way, so follow only that slash.
+            if status == 301 and urlsplit(location).path.rstrip('/') == urlsplit(href).path.rstrip('/'):
+                target = urlsplit(location)
+                follow = target.path + (('?' + target.query) if target.query else '')
+                status, headers, _ = self.request(follow)
+            self.assertEqual(status, 200, href)
 
 class InternalLinkTests(unittest.TestCase):
     def test_published_html_links_have_existing_local_destinations(self):
