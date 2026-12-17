@@ -4,132 +4,132 @@ window.HerbCraftSearchIndex = [
     "id": "ashwagandha",
     "name": "Ashwagandha",
     "scientific": "Withania somnifera",
-    "url": "/herbs/ashwagandha"
+    "url": "/herbs/ashwagandha.html"
   },
   {
     "id": "basil",
     "name": "Basil",
     "scientific": "Ocimum basilicum",
-    "url": "/herbs/basil"
+    "url": "/herbs/basil.html"
   },
   {
     "id": "calendula",
     "name": "Calendula",
     "scientific": "Calendula officinalis",
-    "url": "/herbs/calendula"
+    "url": "/herbs/calendula.html"
   },
   {
     "id": "chamomile",
     "name": "Chamomile",
     "scientific": "Matricaria chamomilla",
-    "url": "/herbs/chamomile"
+    "url": "/herbs/chamomile.html"
   },
   {
     "id": "cinnamon",
     "name": "Cinnamon",
     "scientific": "Cinnamomum verum",
-    "url": "/herbs/cinnamon"
+    "url": "/herbs/cinnamon.html"
   },
   {
     "id": "dandelion",
     "name": "Dandelion",
     "scientific": "Taraxacum officinale",
-    "url": "/herbs/dandelion"
+    "url": "/herbs/dandelion.html"
   },
   {
     "id": "echinacea",
     "name": "Echinacea",
     "scientific": "Echinacea purpurea",
-    "url": "/herbs/echinacea"
+    "url": "/herbs/echinacea.html"
   },
   {
     "id": "elderberry",
     "name": "Elderberry",
     "scientific": "Sambucus nigra",
-    "url": "/herbs/elderberry"
+    "url": "/herbs/elderberry.html"
   },
   {
     "id": "fennel",
     "name": "Fennel",
     "scientific": "Foeniculum vulgare",
-    "url": "/herbs/fennel"
+    "url": "/herbs/fennel.html"
   },
   {
     "id": "garlic",
     "name": "Garlic",
     "scientific": "Allium sativum",
-    "url": "/herbs/garlic"
+    "url": "/herbs/garlic.html"
   },
   {
     "id": "ginger",
     "name": "Ginger",
     "scientific": "Zingiber officinale",
-    "url": "/herbs/ginger"
+    "url": "/herbs/ginger.html"
   },
   {
     "id": "ginkgo",
     "name": "Ginkgo Biloba",
     "scientific": "Ginkgo biloba",
-    "url": "/herbs/ginkgo"
+    "url": "/herbs/ginkgo.html"
   },
   {
     "id": "ginseng",
     "name": "Ginseng",
     "scientific": "Panax ginseng / Panax quinquefolius",
-    "url": "/herbs/ginseng"
+    "url": "/herbs/ginseng.html"
   },
   {
     "id": "lavender",
     "name": "Lavender",
     "scientific": "Lavandula angustifolia",
-    "url": "/herbs/lavender"
+    "url": "/herbs/lavender.html"
   },
   {
     "id": "lemon-balm",
     "name": "Lemon Balm",
     "scientific": "Melissa officinalis",
-    "url": "/herbs/lemon-balm"
+    "url": "/herbs/lemon-balm.html"
   },
   {
     "id": "licorice",
     "name": "Licorice Root",
     "scientific": "Glycyrrhiza glabra",
-    "url": "/herbs/licorice"
+    "url": "/herbs/licorice.html"
   },
   {
     "id": "peppermint",
     "name": "Peppermint",
     "scientific": "Mentha \u00d7 piperita",
-    "url": "/herbs/peppermint"
+    "url": "/herbs/peppermint.html"
   },
   {
     "id": "rosemary",
     "name": "Rosemary",
     "scientific": "Salvia rosmarinus",
-    "url": "/herbs/rosemary"
+    "url": "/herbs/rosemary.html"
   },
   {
     "id": "sage",
     "name": "Sage",
     "scientific": "Salvia officinalis",
-    "url": "/herbs/sage"
+    "url": "/herbs/sage.html"
   },
   {
     "id": "st-johns-wort",
     "name": "St. John's Wort",
     "scientific": "Hypericum perforatum",
-    "url": "/herbs/st-johns-wort"
+    "url": "/herbs/st-johns-wort.html"
   },
   {
     "id": "turmeric",
     "name": "Turmeric",
     "scientific": "Curcuma longa",
-    "url": "/herbs/turmeric"
+    "url": "/herbs/turmeric.html"
   },
   {
     "id": "valerian",
     "name": "Valerian Root",
     "scientific": "Valeriana officinalis",
-    "url": "/herbs/valerian"
+    "url": "/herbs/valerian.html"
   }
 ];
