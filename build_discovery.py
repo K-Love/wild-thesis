@@ -24,7 +24,7 @@ def catalogue(root=ROOT):
         if not (root / 'herbs' / (herb_id + '.html')).is_file():
             raise ValueError(f'Missing profile file: {herb_id}')
         result.append(dict(id=herb_id, name=herb['name'], scientific=herb['scientific'],
-                           url='/herbs/' + herb_id))
+                           url='/herbs/' + herb_id + '.html'))
     return sorted(result, key=lambda herb: herb['name'].casefold())
 
 

@@ -40,10 +40,15 @@ class NotFoundHTTPTests(unittest.TestCase):
                 continue
             status, headers, _ = self.request(href)
             location = headers.get('Location', '')
-            # The local static server adds a slash for a real directory.
-            # Production serves the extensionless sitemap URL and redirects
-            # the slashed form the other way, so follow only that slash.
-            if status == 301 and urlsplit(location).path.rstrip('/') == urlsplit(href).path.rstrip('/'):
+            # The local static server adds a slash for a real directory, and
+            # redirects an existing .html file to its extensionless path.
+            # Production serves herb and condition .html URLs directly, so
+            # follow only those local aliases when checking the link works.
+            requested = urlsplit(href).path
+            located = urlsplit(location).path
+            local_alias = located.rstrip('/') == requested.rstrip('/') or (
+                requested.endswith('.html') and located == requested[:-5])
+            if status == 301 and local_alias:
                 target = urlsplit(location)
                 follow = target.path + (('?' + target.query) if target.query else '')
                 status, headers, _ = self.request(follow)

@@ -1,3 +1,4 @@
+import re
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -29,5 +30,34 @@ class DiscoveryTests(unittest.TestCase):
         self.assertNotIn('<img', html)
         self.assertIn('A &amp; B', html)
         self.assertIn('&quot;', html)
+
+    def test_discovery_urls_use_html_canonical(self):
+        for herb in build_discovery.catalogue():
+            self.assertTrue(herb['url'].endswith('.html'), herb['id'])
+            self.assertTrue((build_discovery.ROOT / herb['url'].lstrip('/')).is_file(), herb['url'])
+
+    def test_concern_links_match_sitemap(self):
+        sitemap = (build_discovery.ROOT / 'sitemap.xml').read_text()
+        expected = re.findall(r'https://wildthesis.com(/conditions/[a-z0-9-]+\.html)', sitemap)
+        self.assertEqual(len(expected), 15)
+        self.assertEqual(len(set(expected)), 15)
+        for rel in ('index.html', 'herb-explorer.html', 'herb-explorer/index.html'):
+            html = (build_discovery.ROOT / rel).read_text()
+            hrefs = re.findall(r'href="(/conditions/[^"]*)"', html)
+            self.assertEqual(hrefs, expected, rel)
+            for href in hrefs:
+                self.assertTrue((build_discovery.ROOT / href.lstrip('/')).is_file(), href)
+
+    def test_published_pages_do_not_link_extensionless_profiles(self):
+        bare = re.compile(r'''["']((?:\.\./|/)?herbs/[a-z0-9-]+)(?=["'#?])''')
+        found = []
+        root = build_discovery.ROOT
+        for path in list(root.rglob('*.html')) + list(root.rglob('*.js')):
+            if 'tests' in path.parts:
+                continue
+            text = path.read_text(encoding='utf-8')
+            for match in bare.finditer(text):
+                found.append((str(path.relative_to(root)), match.group(1)))
+        self.assertEqual(found, [])
 
 if __name__ == '__main__': unittest.main()

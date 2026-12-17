@@ -73,7 +73,7 @@ test('home: form submits query without JS; autocomplete covers supported scienti
     p.event(input, 'keydown', { key: 'ArrowDown' });
     assert.equal(input.getAttribute('aria-activedescendant'), 'search-item-0');
     p.event(input, 'keydown', { key: 'Enter' });
-    assert.equal(p.location.href, '/herbs/valerian');
+    assert.equal(p.location.href, '/herbs/valerian.html');
     p.event(input, 'keydown', { key: 'Escape' });
     assert.equal(input.getAttribute('aria-expanded'), 'false');
     assert.equal(input.hasAttribute('aria-activedescendant'), false);
